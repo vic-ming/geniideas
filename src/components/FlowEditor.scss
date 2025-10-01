@@ -1,0 +1,391 @@
+// Variables
+$primary-color: #667eea;
+$primary-hover: #5a6fd8;
+$secondary-color: #95a5a6;
+$secondary-hover: #7f8c8d;
+$success-color: #27ae60;
+$success-hover: #229954;
+$danger-color: #e74c3c;
+$danger-hover: #c0392b;
+$background-color: #f5f5f5;
+$white: #fff;
+$border-color: #e1e8ed;
+$text-color: #333;
+$text-light: #666;
+$text-muted: #888;
+$shadow-light: rgba(0, 0, 0, 0.1);
+$shadow-medium: rgba(0, 0, 0, 0.15);
+$border-radius: 8px;
+$transition: all 0.2s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin button-base {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@mixin button-hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px $shadow-light;
+}
+
+@mixin card-shadow {
+  box-shadow: 0 2px 8px $shadow-light;
+}
+
+@mixin card-hover-shadow {
+  box-shadow: 0 4px 12px $shadow-medium;
+}
+
+.flow-editor {
+  height: 100vh;
+  @include flex-column;
+  background: $background-color;
+  position: relative;
+}
+
+/* 左側浮動操作欄 */
+.floating-sidebar {
+  position: fixed;
+  left: 0px;
+  top: 85px;
+  height: calc(100vh - 85px);
+  width: 72px;
+  background: $white;
+  border-radius: $border-radius;
+  padding: 24px 16px;
+  z-index: 1000;
+  @include flex-column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.sidebar-divider {
+  width: 40px;
+  height: 1px;
+  background: #D4D4D4;
+}
+
+.sidebar-actions {
+  @include flex-column;
+  gap: 16px;
+}
+
+.sidebar-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  @include flex-center;
+  transition: $transition;
+  position: relative;
+
+  &:hover {
+    background: #E4FBF0;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  .btn-icon {
+    font-size: 18px;
+    color: #ecf0f1;
+
+    &:hover {
+      color: white;
+    }
+  }
+}
+
+.hover-menu-container {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 100%;
+  height: 100%;
+  display: none;
+  padding-left: 30px;
+
+  .hover-menu-list {
+    width: 312px;
+    padding: 8px;
+    border-radius: $border-radius;
+    background: $white;
+    @include flex-column;
+
+    .hover-menu-btn {
+      background: $white;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: $border-radius;
+      border: none;
+      outline: none;
+      text-align: left;
+      height: 100%;
+      @include flex-center;
+      justify-content: flex-start;
+      font-size: 14px;
+      font-weight: 400;
+      color: #171717;
+      cursor: pointer;
+
+      &:hover {
+        background: #E4FBF0;
+        color: #3F8009;
+      }
+    }
+  }
+}
+
+.sidebar-btn:hover .hover-menu-container {
+  display: block;
+}
+
+.flow-toolbar {
+  background: $white;
+  border-bottom: 1px solid $border-color;
+  padding: 1rem 2rem;
+  @include flex-center;
+  z-index: 10;
+  position: relative;
+}
+
+.app-logo-header {
+  @include flex-center;
+  gap: 12px;
+
+  .logo-image {
+    width: 130px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px $shadow-light);
+  }
+
+  .logo-icon-header {
+    font-size: 28px;
+    color: #3498db;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(52, 152, 219, 0.3));
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+}
+
+.toolbar-section {
+  @include flex-center;
+  gap: 1rem;
+
+  h2 {
+    color: $text-color;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+}
+
+.node-input {
+  padding: 0.5rem 1rem;
+  border: 2px solid $border-color;
+  border-radius: 5px;
+  font-size: 1rem;
+  min-width: 200px;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+.btn {
+  @include button-base;
+
+  &:hover {
+    @include button-hover;
+  }
+
+  &-primary {
+    background: $primary-color;
+    color: $white;
+
+    &:hover {
+      background: $primary-hover;
+    }
+  }
+
+  &-secondary {
+    background: $secondary-color;
+    color: $white;
+
+    &:hover {
+      background: $secondary-hover;
+    }
+  }
+
+  &-success {
+    background: $success-color;
+    color: $white;
+
+    &:hover {
+      background: $success-hover;
+    }
+  }
+
+  &-danger {
+    background: $danger-color;
+    color: $white;
+
+    &:hover {
+      background: $danger-hover;
+    }
+  }
+
+  &-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+.flow-container {
+  flex: 1;
+  position: relative;
+}
+
+.custom-node {
+  background: $white;
+  border: 2px solid $primary-color;
+  border-radius: $border-radius;
+  padding: 1rem;
+  min-width: 120px;
+  @include card-shadow;
+  transition: $transition;
+
+  &:hover {
+    @include card-hover-shadow;
+    transform: translateY(-1px);
+  }
+
+  &-header {
+    @include flex-center;
+    gap: 0.5rem;
+  }
+
+  &-icon {
+    font-size: 1.2rem;
+  }
+
+  &-title {
+    font-weight: 500;
+    color: $text-color;
+  }
+}
+
+.node-panel {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: 1rem;
+  @include card-hover-shadow;
+  min-width: 200px;
+
+  h3 {
+    margin: 0 0 1rem 0;
+    color: $text-color;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    color: $text-light;
+    font-size: 0.9rem;
+  }
+}
+
+/* React Flow 自定義樣式 */
+.react-flow {
+  &__node {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+
+  &__edge-path {
+    stroke: $primary-color;
+    stroke-width: 2;
+  }
+
+  &__edge.selected .react-flow__edge-path {
+    stroke: $primary-hover;
+    stroke-width: 3;
+  }
+
+  &__handle {
+    background: $primary-color;
+    border: 2px solid $white;
+    width: 8px;
+    height: 8px;
+
+    &-top {
+      top: -4px;
+    }
+
+    &-bottom {
+      bottom: -4px;
+    }
+
+    &-left {
+      left: -4px;
+    }
+
+    &-right {
+      right: -4px;
+    }
+  }
+
+  &__controls {
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    @include card-shadow;
+  }
+
+  &__minimap {
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    @include card-shadow;
+  }
+}
